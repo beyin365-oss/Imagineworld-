@@ -1,0 +1,63 @@
+# Gradle & Kotlin caches
+*.iml
+.gradle/
+.kotlin/
+build/
+app/build/
+.build-outputs/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE & OS files
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.DS_Store
+Thumbs.db
+*-debug.log
+*.log
+.android-preview/
+
+# Build artifacts (do not commit generated binaries)
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local machine & environment secrets
+local.properties
+/local.properties
+.env
+.env.*
+!.env.example
+
+# Signing keys, keystores, and credentials (CRITICAL: never commit)
+*.jks
+*.keystore
+*.keystore.base64
+*.p12
+*.pfx
+*.pem
+*.key
+debug.keystore
+debug.keystore.base64
+my-upload-key.jks
+keystore.properties
+signing.properties
+
+# Firebase private/service-account keys & local project config
+# Use app/google-services.json.template as the tracked template instead.
+app/google-services.json
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+*adminsdk*.json
+google-services-private.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

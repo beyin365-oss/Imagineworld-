@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile with progression, unlocked cosmetics, achievements, and PII isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document path." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "email": { "type": "string", "description": "Optional private account email." },
+        "characterColor": { "type": "string", "description": "Hex outfit color." },
+        "hatStyle": { "type": "string", "enum": ["EXPLORER", "AVIATOR", "CROWN", "VISOR", "HELMET"] },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "treasuresFound": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "inventionsCreated": { "type": "integer" },
+        "unlockedBiomes": { "type": "array" },
+        "unlockedHats": { "type": "array" },
+        "achievements": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "characterColor", "hatStyle", "xp", "level", "treasuresFound", "matchesPlayed", "matchesWon", "inventionsCreated", "unlockedBiomes", "unlockedHats", "achievements", "createdAt", "updatedAt"]
+    },
+    "SavedInvention": {
+      "title": "SavedInvention",
+      "description": "Cloud-saved AI-generated invention blueprint owned by a player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "prompt": { "type": "string" },
+        "category": { "type": "string", "enum": ["FLYER", "VEHICLE", "BRIDGE", "ROBOT", "PUSHER", "DISTRACTOR"] },
+        "feasible": { "type": "boolean" },
+        "feasibilityNote": { "type": "string" },
+        "primaryColorHex": { "type": "string" },
+        "accentColorHex": { "type": "string" },
+        "parts": { "type": "array" },
+        "speedBonus": { "type": "number" },
+        "liftPower": { "type": "number" },
+        "carryCapacity": { "type": "integer" },
+        "bridgeSpan": { "type": "number" },
+        "pushForce": { "type": "number" },
+        "distractRadius": { "type": "number" },
+        "energyCost": { "type": "integer" },
+        "scrapCost": { "type": "integer" },
+        "durability": { "type": "integer" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "prompt", "category", "feasible", "feasibilityNote", "primaryColorHex", "accentColorHex", "parts", "speedBonus", "liftPower", "carryCapacity", "bridgeSpan", "pushForce", "distractRadius", "energyCost", "scrapCost", "durability", "weight", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed match summary stored in the player's history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["TREASURE_HUNT", "TEAM_EXPEDITION", "CREATIVE", "CHALLENGE"] },
+        "biome": { "type": "string", "enum": ["SUNSPIRE", "AMBER_CANYON", "AURORA_PEAKS"] },
+        "placement": { "type": "integer" },
+        "treasuresCollected": { "type": "integer" },
+        "inventionsDeployed": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "won": { "type": "boolean" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "mode", "biome", "placement", "treasuresCollected", "inventionsDeployed", "xpEarned", "won", "durationSec", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII player stats entry visible to signed-in players.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicVisible": { "type": "boolean" },
+        "displayName": { "type": "string" },
+        "characterColor": { "type": "string" },
+        "hatStyle": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "treasuresFound": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "inventionsCreated": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicVisible", "displayName", "characterColor", "hatStyle", "xp", "level", "treasuresFound", "matchesWon", "inventionsCreated", "createdAt", "updatedAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Shared real-time multiplayer session room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["TREASURE_HUNT", "TEAM_EXPEDITION", "CREATIVE", "CHALLENGE"] },
+        "biome": { "type": "string", "enum": ["SUNSPIRE", "AMBER_CANYON", "AURORA_PEAKS"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "status": { "type": "string", "enum": ["WAITING", "PLAYING", "FINISHED"] },
+        "targetTreasures": { "type": "integer" },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "claimedTreasureIds": { "type": "array" },
+        "teamScore": { "type": "integer" },
+        "winnerUid": { "type": "string" },
+        "winnerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "roomCode", "title", "mode", "biome", "visibility", "status", "targetTreasures", "maxPlayers", "memberUids", "claimedTreasureIds", "teamScore", "winnerUid", "winnerName", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Live synchronized player position, avatar, and score inside a room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "characterColor": { "type": "string" },
+        "hatStyle": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "rotationY": { "type": "number" },
+        "animState": { "type": "string" },
+        "activeInventionName": { "type": "string" },
+        "energy": { "type": "number" },
+        "treasuresCount": { "type": "integer" },
+        "slowUntilMs": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "displayName", "characterColor", "hatStyle", "x", "y", "z", "rotationY", "animState", "activeInventionName", "energy", "treasuresCount", "slowUntilMs", "visibility", "memberUids", "createdAt", "updatedAt"]
+    },
+    "DeployedInvention": {
+      "title": "DeployedInvention",
+      "description": "A functional 3D invention deployed into a shared multiplayer room.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "roomId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["FLYER", "VEHICLE", "BRIDGE", "ROBOT", "PUSHER", "DISTRACTOR"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "rotationY": { "type": "number" },
+        "scale": { "type": "number" },
+        "primaryColorHex": { "type": "string" },
+        "accentColorHex": { "type": "string" },
+        "parts": { "type": "array" },
+        "speedBonus": { "type": "number" },
+        "liftPower": { "type": "number" },
+        "carryCapacity": { "type": "integer" },
+        "bridgeSpan": { "type": "number" },
+        "pushForce": { "type": "number" },
+        "distractRadius": { "type": "number" },
+        "energyCost": { "type": "integer" },
+        "durability": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "roomId", "name", "category", "x", "y", "z", "rotationY", "scale", "primaryColorHex", "accentColorHex", "parts", "speedBonus", "liftPower", "carryCapacity", "bridgeSpan", "pushForce", "distractRadius", "energyCost", "durability", "active", "visibility", "memberUids", "createdAt", "updatedAt"]
+    },
+    "WorldObjectState": {
+      "title": "WorldObjectState",
+      "description": "Synchronized dynamic world obstacle state such as pushed boulders or unlocked gates.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "objectType": { "type": "string", "enum": ["BOULDER", "GATE", "CLUE"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "progress": { "type": "number" },
+        "updatedByUid": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "objectType", "x", "y", "z", "progress", "updatedByUid", "visibility", "memberUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile isolated to owning user."
+    },
+    "/users/{userId}/inventions/{inventionId}": {
+      "schema": { "$ref": "#/entities/SavedInvention" },
+      "description": "Cloud-saved invention blueprints for the user."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Immutable match history records for the user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII player leaderboard card."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Multiplayer session room metadata and progression state."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Real-time player transform and status in a room."
+    },
+    "/rooms/{roomId}/inventions/{inventionId}": {
+      "schema": { "$ref": "#/entities/DeployedInvention" },
+      "description": "Shared functional 3D inventions placed in a room."
+    },
+    "/rooms/{roomId}/worldObjects/{objectId}": {
+      "schema": { "$ref": "#/entities/WorldObjectState" },
+      "description": "Shared world object states (boulders, gates, clues)."
+    }
+  }
+}

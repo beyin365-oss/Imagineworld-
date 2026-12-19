@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+  Copy this file to app/src/main/res/values/firebase_applet_config.xml and fill in your
+  Firebase project values if you are configuring ImagineWorld outside Google AI Studio.
+-->
+<resources>
+    <string name="firestore_database_id" translatable="false">(default)</string>
+    <string name="recaptcha_site_key" translatable="false">YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY</string>
+</resources>

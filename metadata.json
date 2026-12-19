@@ -1,0 +1,6 @@
+{
+  "name": "ImagineWorld",
+  "description": "An AI-powered multiplayer 3D treasure-hunting adventure where players describe inventions in natural language and deploy them in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
